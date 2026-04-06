@@ -1,0 +1,12 @@
+@use "./styles/utilities/flexbox" as *;
+@use "./styles/utilities/relative" as *;
+
+.link {
+    text-decoration: none;
+}
+
+.layout {
+    padding: 20px;
+    padding-top: 0;
+}
+
