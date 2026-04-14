@@ -1,0 +1,53 @@
+@use "../../styles/variables/variables" as *;
+
+.text_box{
+    padding: 7px 10px;
+    display: block;
+    
+}
+
+.input_group{
+    position: relative;
+}
+
+.label_style{
+    position: absolute;
+    bottom:  7px;
+    background-color: #fff;
+    color: #777;
+    font-size: 12px;
+    left: 5px;
+    line-height: 1;
+    height: 12px;
+}
+
+.text_box:focus + .label_style,
+.text_box:valid + .label_style{
+    top: -8px;
+    left: 5px;
+    padding: 0px 5px;
+}
+
+.display_none {
+    display: none;
+}
+
+.display_block{
+    display: block;
+    color: red;
+}
+
+.error_box {
+    border: 1px solid red
+}
+
+.button_style {
+    border: none;
+    outline: none;
+    width: "fit-content";
+    border-radius: 20px;
+    color: #fff;
+    padding: 7px 20px;
+    background-color: $special_color;
+}
+

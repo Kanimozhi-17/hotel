@@ -1,6 +1,6 @@
 import { createContext, useState } from "react";
 import type { foodTypes } from "../types/foodTypes/foodItemType";
-import type { OrderSent } from "../modules/MenuItems/MenuItems";
+import type { OrderSent } from "../modules/MenuItems/MenuPage/MenuItems";
 
 export interface OrdersContextType {
   kartItems: Record<foodTypes["_id"], OrderSent>;

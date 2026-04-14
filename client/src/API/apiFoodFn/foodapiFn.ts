@@ -4,7 +4,6 @@ import axiosInstance from "../apiService/clientService"
 
 export const getAllFoodItems = async () => {
     const foodData = await axiosInstance.get(GET_ALL_FOOD_ITEMS())
-    console.log(foodData?.status / 100, "foodData?.status")
     if(foodData?.status / 100 == 2){
     return foodData?.data?.data as foodTypes[]
     } else{

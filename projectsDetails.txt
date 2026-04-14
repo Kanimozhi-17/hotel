@@ -1,0 +1,30 @@
+Color Details:
+=========================
+primary - color : #e8a346
+sec : #7d8b2c
+special : #4b2b1a
+background : #f1eff4
+
+
+Dependency Files
+========================
+Frontend:
+ "dependencies": {
+    "@tanstack/react-query": "^5.95.2",
+    "axios": "^1.13.6",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-hook-form": "^7.72.0",
+    "react-router-dom": "^7.13.1",
+    "sass": "^1.98.0",
+    "socket.io-client": "^4.8.3"
+  }
+
+Backend:
+"dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "mongoose": "^9.3.0",
+    "socket.io": "^4.8.3"
+  }

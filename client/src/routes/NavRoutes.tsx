@@ -1,7 +1,5 @@
-import React from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Home from '../modules/Home/Home'
-import MenuItems from '../modules/MenuItems/MenuItems'
 import Catering from '../modules/Catering/Catering'
 import MenuRoutes from './MenuRoutes'
 

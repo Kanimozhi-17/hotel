@@ -5,7 +5,7 @@ import Header from "./modules/NavBar/Header";
 function App() {
 
   return (
-    <div className="layout">
+    <div>
       <header>
         <Header />
       </header>

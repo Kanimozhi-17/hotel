@@ -1,8 +1,11 @@
-import { Link, useNavigate } from "react-router-dom";
-import { useGetFoodItem } from "./Common/useGetfoodItem";
-import Button from "../../components/Button";
-import type { foodTypes } from "../../types/foodTypes/foodItemType";
-import { useOrders } from "../../Context/useOrders";
+import { Link } from "react-router-dom";
+import { useGetFoodItem } from "../Common/useGetfoodItem";
+import Button from "../../../components/Button";
+import type { foodTypes } from "../../../types/foodTypes/foodItemType";
+import { useOrders } from "../../../Context/useOrders";
+import { useState } from "react";
+import "./MenuItems.scss"
+import FoodOrders from "../OrderPage/FoodOrders";
 
 export interface OrderSent {
   foodId: string;
@@ -12,12 +15,15 @@ export interface OrderSent {
 }
 
 const MenuItems = () => {
-  const navigation = useNavigate()
-  const { allFood, isFetching } = useGetFoodItem();
-  
+  // const navigation = useNavigate()
+  const { allFood } = useGetFoodItem();
   const { kartItems, setKartItems } = useOrders();
   
-
+  //State Variable
+  // const [isOwner ,setOwner] = useState(false)
+  const isOwner = false
+  const [orderPageShow, setOrderPage] = useState(false)
+ 
   const addItemtoKart = (item: foodTypes) => {
     setKartItems((prev: Record<foodTypes["_id"], OrderSent>) => ({
       ...prev,
@@ -51,35 +57,43 @@ const MenuItems = () => {
   };
 
   return (
-    <div>
-      <div>
+    <div className="flex-row">
+    <div className="layout flex_column" style={{flex:1}}>
+      {isOwner && <div>
         <Link className="link" to="edit-menu">
           Edit Menu
         </Link>
-      </div>
+      </div>}
+      <div className="items_container">
       {allFood?.map((item) => (
-        <div>
-          <p>{item?.label}</p>
-          <p>₹{String(item?.price)}</p>
-          <div>
+        <div className="item_box flex_column">
+          <p className="item_name">{item?.label}</p>
+          <p className="amount_box">₹{String(item?.price)}</p>
+          <div className="flex_container">
             {kartItems[item?._id] && (
               <>
                 <Button
                   btnName="-"
                   clickHandler={() => removeItemtoKart(item)}
+                  className="plus_btn"
                 />
                 <p>{kartItems[item?._id]?.orderQuantity}</p>
               </>
             )}
-            <Button btnName="+" clickHandler={() => addItemtoKart(item)} />
+            <Button className={kartItems[item?._id] ?"plus_btn" :"add_btn"} btnName={kartItems[item?._id] ? "+": "Add"} clickHandler={() => addItemtoKart(item)} />
           </div>
         </div>
       ))}
-      {Object.keys(kartItems)?.length > 0 && <div>
+      </div>
+      {(Object.keys(kartItems)?.length > 0 && !orderPageShow) && <div className="bottom_stick flex_container">
       {Object?.values(kartItems)?.[0]?.orderName } 
-      <Button btnName="->" clickHandler={()=> navigation("order")}></Button>
+      <div style={{paddingRight: "40px"}}>
+      <Button btnName="Order Now" className="plus_btn"  clickHandler={()=> setOrderPage(true)}></Button>
+        </div>
     </div>}
-</div>
+    </div>
+    {orderPageShow && <FoodOrders />}
+    </div>
   );
 };
 

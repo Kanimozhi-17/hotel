@@ -1,0 +1,12 @@
+.order_box {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+}
+
+.amount {
+    text-align: right;
+}
+
+.extra_margin{
+    margin-top: 20px;
+}

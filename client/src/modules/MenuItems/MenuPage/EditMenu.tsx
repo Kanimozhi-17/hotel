@@ -1,7 +1,7 @@
 import {  useState } from "react";
-import { useGetFoodItem, usePostApifn } from "./Common/useGetfoodItem";
-import Button from "../../components/Button";
-import NumberBox from "../../components/NumberBox";
+import { useGetFoodItem, usePostApifn } from "../Common/useGetfoodItem";
+import Button from "../../../components/Button";
+import NumberBox from "../../../components/NumberBox";
 import { useForm } from "react-hook-form";
 
 const EditMenu = () => {

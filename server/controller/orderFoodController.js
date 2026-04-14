@@ -3,7 +3,7 @@ import orderModel from "../models/orderFoodModel.js"
 
 export const createOrder = async(req, res) => {
     try{
-        const allOrder = await orderModel.insertMany(req.body)
+        const allOrder = await orderModel.create(req.body)
         
         const io = getIO()
         io.emit("newOrder", allOrder)

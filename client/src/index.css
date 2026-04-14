@@ -5,4 +5,27 @@
   padding: 0px;
   margin: 0px;
   font-family: "Roboto", sans-serif;
+  font-size: 14px;
+}
+
+body{
+  overflow: hidden;
+}
+
+.layout {
+  padding: 0px 20px;
+}
+
+.flex_row {
+  display: flex;
+  align-items: center;
+}
+
+.flex_column {
+  display: flex;
+  flex-direction: column;
+}
+
+.justify_between {
+  justify-content: space-between;
 }

@@ -1,0 +1,13 @@
+.banner_page{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    height: 90dvh;
+    justify-content: center;
+}
+
+.banner_text {
+    font-size: 20px;
+    text-align: center;
+    width: 40vw;
+}

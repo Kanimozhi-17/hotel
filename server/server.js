@@ -8,6 +8,7 @@ import connectDB from "./configdb/db.js"
 import foodrouter from "./hotelroutes/foodItemRoutes.js"
 import { initSocket } from "./apiSocket/socket.js"
 import orderRouter from "./hotelroutes/orderFoodRoutes.js"
+import path from "path"
 
 connectDB()
 
@@ -27,5 +28,13 @@ io.on("connection", (socket) => {
 //Routes
 app.use("/foodItems", foodrouter)
 app.use("/orderfood", orderRouter)
+
+
+
+app.use(express.static(path.join(__dirname, "client/static")));
+
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "client/static/index.html"));
+});
 
 server.listen(process.env.PORT, ()=> console.log(`Server running successfully in ${process.env.PORT}`))

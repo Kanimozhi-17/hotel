@@ -12,7 +12,7 @@ db.createCollection("foodOrders", {
       ],
       properties: {
         orderID: { bsonType: "number" },
-        orderItems: { bsonType: "array", items: { bsonType: "string" } },
+        orderItems: { bsonType: "array", items: { bsonType: "object" } },
         orderPrice: { bsonType: "number" },
         paymentMode: { bsonType: "string", enum: ["payOnDelivery"] },
         orderLocation: { bsonType: "string" },
@@ -33,18 +33,21 @@ db.runCommand({
     $jsonSchema: {
       bsonType: "object",
       required: [
+        "orderID",
         "orderItems",
         "orderPrice",
         "paymentMode",
         "orderLocation",
+        "landMark",
         "orderStatus",
       ],
       properties: {
-
+        orderID: { bsonType: "string" },
         orderItems: { bsonType: "array", items: { bsonType: "object" } },
         orderPrice: { bsonType: "number" },
         paymentMode: { bsonType: "string", enum: ["payOnDelivery"] },
         orderLocation: { bsonType: "string" },
+        landMark : {bsonType: "string"},
         orderStatus: {
           bsonType: "string",
           enum: ["pending", "accepted", "rejected", "delivered"],

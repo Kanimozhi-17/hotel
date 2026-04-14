@@ -1,12 +1,8 @@
 @use "./styles/utilities/flexbox" as *;
 @use "./styles/utilities/relative" as *;
+@use "./styles/variables/variables" as *;
 
 .link {
     text-decoration: none;
+    color: $primary_color;
 }
-
-.layout {
-    padding: 20px;
-    padding-top: 0;
-}
-
